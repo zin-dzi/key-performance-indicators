@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quarterly Performance Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Quarterly Performance Tracker</h1>
+      <p>Lightweight goals, progress, and financial target management.</p>
+    </header>
+    <main>
+      <section class="panel">
+        <h2>Session Context</h2>
+        <div class="grid">
+          <div>
+            <label for="userSelect">Signed-in user</label>
+            <select id="userSelect"></select>
+          </div>
+          <div>
+            <label for="quarterSelect">Active quarter</label>
+            <select id="quarterSelect"></select>
+          </div>
+          <div>
+            <label>Quarter lock status</label>
+            <div id="quarterStatus" class="notice">Loading...</div>
+          </div>
+        </div>
+        <div id="roleMessage" class="notice" style="margin-top: 12px;">Loading role...</div>
+      </section>
+
+      <section class="panel" id="employeeProfilePanel">
+        <h2>Employee Snapshot</h2>
+        <div class="grid">
+          <div class="card">
+            <h3 id="employeeName">Name</h3>
+            <p class="small" id="employeeRole">Role</p>
+            <p class="small" id="employeeUnit">Business unit/department</p>
+            <p class="small" id="employeeManager">Line manager</p>
+            <p class="small" id="employeeQuarter">Quarter</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="hrPanel">
+        <h2>HR Manager Console</h2>
+        <p class="small">Create goals, subtasks, and financial targets before locking the quarter.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Create Quarter</h3>
+            <label for="quarterName">Quarter name</label>
+            <input id="quarterName" placeholder="Q4 2024" />
+            <label for="quarterStart">Start date</label>
+            <input id="quarterStart" type="date" />
+            <label for="quarterEnd">End date</label>
+            <input id="quarterEnd" type="date" />
+            <button id="createQuarter">Add quarter</button>
+          </div>
+          <div class="card">
+            <h3>Assign Goal</h3>
+            <label for="goalOwner">Owner</label>
+            <select id="goalOwner"></select>
+            <label for="goalTitle">Goal title</label>
+            <input id="goalTitle" placeholder="Improve customer response time" />
+            <label for="goalWeight">Goal weight (%)</label>
+            <input id="goalWeight" type="number" min="1" max="100" />
+            <button id="createGoal">Create goal</button>
+          </div>
+          <div class="card">
+            <h3>Add Subtask</h3>
+            <label for="goalSelect">Goal</label>
+            <select id="goalSelect"></select>
+            <label for="subtaskTitle">Subtask title</label>
+            <input id="subtaskTitle" placeholder="Launch dashboard" />
+            <label for="subtaskWeight">Subtask weight (%)</label>
+            <input id="subtaskWeight" type="number" min="1" max="100" />
+            <button id="createSubtask">Add subtask</button>
+          </div>
+          <div class="card">
+            <h3>Financial Target</h3>
+            <label for="unitName">Business unit/department</label>
+            <input id="unitName" placeholder="Sales - West" />
+            <label for="targetAmount">Target amount</label>
+            <input id="targetAmount" type="number" min="0" />
+            <button id="createFinancial">Add target</button>
+          </div>
+        </div>
+        <div class="notice">
+          <div class="inline">
+            <span class="tag">Locking</span>
+            <span>Once a quarter is locked, goals and targets cannot be edited. Only progress/actuals can be updated.</span>
+          </div>
+          <button id="lockQuarter" class="secondary">Lock current quarter</button>
+        </div>
+      </section>
+
+      <section class="panel" id="employeeSetupPanel">
+        <h2>Employee Goal Setup</h2>
+        <p class="small">Create your own goals and subtasks before the quarter is locked.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Create My Goal</h3>
+            <label for="employeeGoalTitle">Goal title</label>
+            <input id="employeeGoalTitle" placeholder="Improve response time" />
+            <label for="employeeGoalWeight">Goal weight (%)</label>
+            <input id="employeeGoalWeight" type="number" min="1" max="100" />
+            <button id="createEmployeeGoal">Create goal</button>
+          </div>
+          <div class="card">
+            <h3>Add My Subtask</h3>
+            <label for="employeeGoalSelect">My goal</label>
+            <select id="employeeGoalSelect"></select>
+            <label for="employeeSubtaskTitle">Subtask title</label>
+            <input id="employeeSubtaskTitle" placeholder="Release weekly report" />
+            <label for="employeeSubtaskWeight">Subtask weight (%)</label>
+            <input id="employeeSubtaskWeight" type="number" min="1" max="100" />
+            <button id="createEmployeeSubtask">Add subtask</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="managerPanel">
+        <h2>Manager Unit Overview</h2>
+        <p class="small">View goal progress for everyone in your business unit/department.</p>
+        <div id="managerOverview" class="grid"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Individual Progress Updates</h2>
+        <div id="goalsContainer" class="grid"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Financial Tracker</h2>
+        <div id="financialContainer" class="grid"></div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
