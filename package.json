@@ -1,0 +1,12 @@
+{
+  "name": "key-performance-indicators",
+  "version": "0.1.0",
+  "description": "Lightweight performance management system with quarterly goals, progress tracking, and financial targets.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {}
+}
